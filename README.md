@@ -23,8 +23,24 @@ Pin a version or change the install directory with environment variables:
 RRS_VERSION=v0.0.1 RRS_INSTALL_DIR=/other/bin sh install.sh
 ```
 
-Windows has no installer yet; download `rrs-windows-amd64.exe` from the
-[releases page](https://github.com/anlaki-py/rrs-go/releases). Checksums for
+One-command install on Windows (PowerShell). The script verifies the sha256
+checksum, installs to `%LOCALAPPDATA%\Programs\rrs\bin`, and adds it to your
+user `PATH`:
+
+```powershell
+irm https://raw.githubusercontent.com/anlaki-py/rrs-go/master/install.ps1 | iex
+```
+
+Pin a version, change the install directory, or skip modifying `PATH` with
+environment variables:
+
+```powershell
+$env:RRS_VERSION = 'v0.0.1'; $env:RRS_INSTALL_DIR = 'C:\Tools\rrs'; irm https://raw.githubusercontent.com/anlaki-py/rrs-go/master/install.ps1 | iex
+```
+
+Set `$env:RRS_NO_MODIFY_PATH = '1'` to leave your user `PATH` unchanged. You
+can also download binaries directly from the
+[releases page](https://github.com/anlaki-py/rrs-go/releases); checksums for
 every asset are in each release's `checksums.txt`.
 
 ## Build

@@ -71,7 +71,7 @@ Darwin)
 	die "no macOS build is packaged yet; see https://github.com/$REPOSITORY/releases for sources"
 	;;
 MINGW* | MSYS* | CYGWIN* | Windows*)
-	die "this installer supports linux only; download rrs-windows-amd64.exe from https://github.com/$REPOSITORY/releases"
+	die "this installer supports linux only; on Windows run: irm https://raw.githubusercontent.com/$REPOSITORY/master/install.ps1 | iex"
 	;;
 *)
 	die "unsupported operating system '$(uname -s)'; this installer supports linux"
